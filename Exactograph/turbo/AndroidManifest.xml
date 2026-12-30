@@ -1,0 +1,44 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.u2608532108.turbodial" android:versionCode="22" android:versionName="0.12.0">
+    <uses-feature android:name="android.hardware.type.watch" android:required="true"/>
+    <uses-permission android:name="com.google.wear.permission.PUSH_WATCH_FACES"/>
+    <queries>
+        <intent><action android:name="com.google.wear.ACTION_PUSH_WATCH_FACES"/></intent>
+        <package android:name="com.google.android.wearable.app"/>
+        <package android:name="io.github.u2608532108.turbodial.direct"/>
+    </queries>
+    <application android:allowBackup="false" android:label="精准时图 · 极速"
+        android:icon="@drawable/preview" android:theme="@android:style/Theme.Material.NoActionBar">
+        <uses-library android:name="wear-sdk" android:required="false"/>
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true"/>
+        <meta-data android:name="com.google.android.wearable.marketplace.DEFAULT_WATCHFACE_VALIDATION_TOKEN"
+            android:value="@string/default_wf_token"/>
+        <activity android:name=".Main" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <receiver android:directBootAware="true" android:name=".DialProvider$Tap" android:exported="false"/>
+        <service android:directBootAware="true" android:label="极速 · 刻度切换" android:name=".DialProvider" android:exported="true"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/>
+            </intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE"/>
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0"/>
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES"
+                android:value="io.github.u2608532108.turbodial.watchfacepush.dial,io.github.u2608532108.turbodial.direct"/>
+        </service>
+        <service android:directBootAware="true" android:label="极速 · 中心点按" android:name=".HubProvider" android:exported="true"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/>
+            </intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE"/>
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0"/>
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES"
+                android:value="io.github.u2608532108.turbodial.watchfacepush.dial,io.github.u2608532108.turbodial.direct"/>
+        </service>
+    </application>
+</manifest>
