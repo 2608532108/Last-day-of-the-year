@@ -1,0 +1,12 @@
+# Local build products and signing material
+__pycache__/
+*.py[cod]
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.idsig
+.env
+local.properties
+/Exactograph/focus/build/
